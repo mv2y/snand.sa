@@ -33,7 +33,7 @@
   <section class="block" id="how">
     <h2>كيف يعمل</h2>
     <div class="grid">
-      <div class="card step"><b>١</b><h3>سجّل</h3><p>أرسل طلبك أو سجّل كمتطوع واختر الحي ونوع المساعدة.</p></div>
+      <div class="card step"><b>١</b><h3>سجّل</h3><p>أرسل طلبك أو سجّل كمتطوع واكتب الحي ونوع المساعدة.</p></div>
       <div class="card step"><b>٢</b><h3>نربط بينكم</h3><p>يراجع المشرف الطلب ويبحث عن متطوع مناسب في نفس الحي.</p></div>
       <div class="card step"><b>٣</b><h3>تتم المساعدة</h3><p>يتواصل معك المشرف للتنسيق ومتابعة الطلب.</p></div>
     </div>
@@ -51,16 +51,6 @@
       <input id="name" name="name" required maxlength="80" autocomplete="name">
       <label for="phone">رقم الجوال</label>
       <input id="phone" name="phone" type="tel" required maxlength="20" placeholder="05xxxxxxxx" autocomplete="tel">
-      <div id="matchFields">
-        <label for="area">الحي</label>
-        <select id="area" name="area" required></select>
-        <label for="type">نوع المساعدة</label>
-        <select id="type" name="type" required></select>
-      </div>
-      <div id="urgencyField">
-        <label for="urgency">درجة الاستعجال</label>
-        <select id="urgency" name="urgency"></select>
-      </div>
       <label for="details">التفاصيل</label>
       <textarea id="details" name="details" rows="4" maxlength="2000"></textarea>
       <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -83,22 +73,14 @@
 <script src="config.js"></script>
 <script>
 const C = window.SANAD_CONFIG, $ = id => document.getElementById(id);
-const fill = (el, list) => { el.add(new Option('اختر…', '')); list.forEach(v => el.add(new Option(v))); };
-fill($('area'), C.neighborhoods);
-fill($('type'), C.requestTypes);
-C.urgencyLevels.forEach(v => $('urgency').add(new Option(v)));
-$('urgency').value = 'متوسط';
 if (C.contactEmail) $('mail').textContent = C.contactEmail;
 
 let kind = 'request', last = 0;
 function setKind(k) {
   kind = k;
   document.querySelectorAll('[data-kind]').forEach(b => b.setAttribute('aria-pressed', b.dataset.kind === k));
-  const contact = k === 'contact';
-  $('matchFields').hidden = contact;
-  $('area').required = $('type').required = !contact;
-  $('urgencyField').hidden = k !== 'request';
-  $('details').required = k !== 'volunteer';
+  $('details').required = true;
+  $('details').placeholder = k === 'contact' ? 'اكتب رسالتك' : 'اكتب اسم الحي ونوع المساعدة';
   $('msg').textContent = '';
 }
 document.querySelectorAll('[data-kind]').forEach(b => b.onclick = () => setKind(b.dataset.kind));
@@ -115,8 +97,6 @@ $('form').addEventListener('submit', async e => {
   if (!/^(\+?9665|05)\d{8}$/.test(data.phone)) return say('رقم الجوال غير صحيح، مثال: 0512345678', 'err');
   if (!C.apiUrl) return say('الموقع غير مربوط بعد، لم يتم إرسال بياناتك.', 'err');
   if (Date.now() - last < 30000) return say('انتظر قليلًا قبل الإرسال مرة أخرى', 'err');
-  if (kind === 'contact') { data.area = data.type = ''; }
-  if (kind !== 'request') data.urgency = '';
   $('send').disabled = true;
   say('جارٍ الإرسال…', '');
   try {
@@ -126,7 +106,6 @@ $('form').addEventListener('submit', async e => {
     if (!out.ok) throw new Error(out.error);
     last = Date.now();
     e.target.reset();
-    $('urgency').value = 'متوسط';
     say('تم الإرسال بنجاح ✅', 'ok');
   } catch (err) {
     say('تعذر الإرسال، حاول مرة أخرى.', 'err');

@@ -26,7 +26,7 @@
           <option value="volunteer">المتطوعون</option>
           <option value="contact">رسائل التواصل</option>
         </select>
-        <input id="q" type="search" placeholder="بحث بالاسم أو الحي أو الجوال">
+        <input id="q" type="search" placeholder="بحث بالاسم أو الجوال أو التفاصيل">
         <button class="btn" id="refresh">تحديث</button>
         <button class="btn alt" id="logout">خروج</button>
       </div>
@@ -69,7 +69,7 @@ function el(tag, text, cls) {
 
 function render() {
   const q = $('q').value.trim();
-  const shown = rows.filter(r => r.kind === $('kind').value && [r.name, r.area, r.phone, r.type].join(' ').includes(q)).reverse();
+  const shown = rows.filter(r => r.kind === $('kind').value && [r.name, r.phone, r.area, r.details].join(' ').includes(q)).reverse();
   $('count').textContent = 'العدد: ' + shown.length;
   $('list').replaceChildren(...shown.map(r => {
     const card = el('div', '', 'card item');
@@ -81,10 +81,6 @@ function render() {
     card.append(el('p', [r.area, r.type, r.urgency].filter(Boolean).join(' • ')));
     if (r.details) card.append(el('p', r.details));
     card.append(el('p', new Date(r.date).toLocaleString('ar-SA-u-ca-gregory')));
-    if (r.kind === 'request') {
-      const match = rows.filter(v => v.kind === 'volunteer' && v.area === r.area && v.type === r.type && v.status !== 'ملغي');
-      card.append(el('p', match.length ? 'متطوعون مناسبون: ' + match.map(v => v.name + ' (' + v.phone + ')').join('، ') : 'لا يوجد متطوع مطابق بعد'));
-    }
     const sel = el('select');
     sel.setAttribute('aria-label', 'الحالة');
     C.statuses.forEach(s => sel.add(new Option(s)));
