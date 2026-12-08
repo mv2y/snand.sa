@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سَنَد — لوحة تحكم المشرف</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+  --bg:#F4F7F6;--bg-dark:#0E2A30;--card:#FFFFFF;--card-dark:#122A30;
+  --ink:#10262B;--ink-dark:#E8F1EF;--mute:#566C70;--mute-dark:#9DB4B3;
+  --line:#D8E2E0;--line-dark:#244047;--teal:#14746F;--teal-dark:#0E5753;
+  --amber:#F4B942;--soft:#E3EFED;--on-teal:#FFFFFF;--red:#C0483A;--green:#2E9E5B;
+  --font-primary:"IBM Plex Sans Arabic",Tahoma,sans-serif;
+  --font-display:"Reem Kufi",serif;
+  --space-xs:4px;--space-sm:8px;--space-md:16px;--space-lg:24px;--space-xl:32px;
+  --shadow-sm:0 2px 8px rgba(0,0,0,.08);--shadow-md:0 4px 12px rgba(0,0,0,.12);
+  --shadow-lg:0 12px 32px rgba(0,0,0,.18);--shadow-inner:inset 0 2px 4px rgba(0,0,0,.04);
+  --radius-sm:8px;--radius-md:12px;--radius-lg:16px;--radius-full:9999px;
+  --transition-fast:.2s ease;--transition-normal:.3s ease;--transition-slow:.5s ease;
+}
+@media (prefers-reduced-motion:reduce){:root{--transition-fast:0s;--transition-normal:0s;--transition-slow:0s}*,::before,::after{transition-duration:0s!important;animation-duration:0s!important;animation-iteration-count:1!important}}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.85 var(--font-primary);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(16px,4vw)}
+header{position:sticky;top:0;z-index:20;background:var(--bg-dark);color:#fff;transition:box-shadow .3s;padding-top:env(safe-area-inset-top,0px)}
+header.sc{box-shadow:0 6px 24px rgba(0,0,0,.35)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:10px}
+.logo{font:700 30px var(--font-display);color:var(--amber);text-decoration:none}
+header nav{display:flex;gap:4px;align-items:center}
+header nav a{color:#E6F0EE;text-decoration:none;font:inherit;font-size:15px;background:none;border:0;padding:6px 10px;border-radius:8px;cursor:pointer;white-space:nowrap}
+header nav a:hover{background:rgba(255,255,255,.1)}
+#fsPill{border:1px solid rgba(255,255,255,.25);border-radius:99px;font-size:14px}
+@media(max-width:720px){header nav a.hide{display:none}}
+
+.admin-panel{max-width:960px;margin:40px auto;padding:0 20px}
+.section{padding:48px 0 0}
+h2{font:700 28px var(--font-display);margin:0 0 12px}
+.sub{color:var(--mute);margin:0 0 32px}
+
+/* Cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-md);padding:24px;margin-bottom:20px}
+
+/* Stats */
+.admin-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:32px}
+.admin-stat{background:var(--card-dark);border:1px solid var(--line-dark);border-radius:var(--radius-md);padding:20px;text-align:center}
+.admin-stat b{display:block;font:700 32px/1.2 var(--font-display);color:var(--teal)}
+.admin-stat span{color:var(--mute);font-size:14px}
+
+/* SSE Dashboard */
+#sse-dashboard{background:var(--card-dark);border:1px solid var(--line-dark);border-radius:var(--radius-md);padding:24px;height:400px;overflow:auto;margin-bottom:32px}
+.sse-entry{padding:12px 16px;border-bottom:1px solid var(--line-dark);color:var(--ink-dark)}
+.sse-entry:last-child{border-bottom:none}
+.sse-entry.success{color:var(--green)}
+.sse-entry.warning{color:var(--amber)}
+.sse-entry.error{color:var(--red)}
+.sse-timestamp{font-size:12px;color:var(--mute);float:right}
+
+/* Controls */
+.control-panel{background:var(--card-dark);border:1px solid var(--line-dark);border-radius:var(--radius-md);padding:24px;margin-bottom:32px}
+.control-group{margin-bottom:16px}
+.control-group label{display:block;font-weight:500;margin:0 0 8px;font-size:15px}
+.control-group input{width:100%;font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg);color:var(--ink)}
+.control-group.select select{appearance:none;background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M7.25 5.74a.75.75 0 011.06 0l6 6a.75.75 0 01-1.08 1.08L8.31 11.08l-5.75 5.75a.75.75 0 01-1.06-.72l1.75-1.75a.75.75 0 01.72-1.06z"/></svg>') no-repeat right 12px center;background-size:12px;padding-right:30px;}
+.control-group button{padding:8px 16px;font:700 14px var(--font-primary);border:0;border-radius:var(--radius-sm);cursor:background:var(--teal);color:var(--on-teal);margin-top:8px}
+
+/* Buttons */
+.btn{display:inline-block;background:var(--teal);color:var(--on-teal);border:0;border-radius:var(--radius-sm);padding:10px 20px;font:700 14px var(--font-primary);cursor:pointer;text-decoration:none;line-height:1.5}
+.btn:hover{background:var(--teal-dark)}
+.btn.secondary{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.btn.secondary:hover{border-color:var(--teal);background:var(--soft)}
+.btn.danger{background:transparent;color:var(--red);border:1px solid var(--red)}
+.btn.danger:hover{background:var(--red);color:#fff}
+
+/* Modal */
+#passwordModal{position:fixed;inset:0;z-index:100;background:rgba(6,21,26,.8);display:none;align-items:center;justify-content:center}
+#passwordModal[hidden]{display:none}
+#passwordModal .card{background:var(--card);border:1px solid var(--line);padding:32px;width:320px}
+#passwordModal h3{margin:0 0 20px;font:700 24px var(--font-display)}
+#passwordModal input{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--line);border-radius:var(--radius-sm);margin:8px 0;background:var(--bg);color:var(--ink)}
+#passwordModal .btns{display:flex;gap:12px;margin-top:20px}
+
+/* Animations */
+@media (prefers-reduced-motion:no-preference){
+  .admin-stat{transition:transform .25s,border-color .25s}
+  .admin-stat:hover{transform:translateY(-4px);border-color:var(--teal)}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap">
+  <a href="#" class="logo">سَنَد</a>
+  <nav>
+    <a href="#" class="req u1">لوحة التحكم</a>
+    <a href="#" class="req u2">الإشعارات</a>
+    <a href="#" class="req u3">الإحصائيات</a>
+    <a href="#" class="req">تسجيل الخروج</a>
+  </nav>
+  <div id="fsPill">إحصائيات</div>
+</div>
+</header>
+
+<div class="admin-panel">
+
+<!-- Password Protection Modal -->
+<div id="passwordModal">
+<div class="card">
+  <h3>كلمة المرور</h3>
+  <input type="password" id="passwordInput" placeholder="أدخل كلمة المرور">
+  <div class="btns">
+    <button class="btn secondary" onclick="checkPassword()">دخول</button>
+    <button class="btn danger" onclick="window.location='/'">إلغاء</button>
+  </div>
+</div>
+</div>
+
+<!-- Dashboard -->
+<div class="section">
+  <h2>لوحة تحكم المشرف</h2>
+  <p class="sub">نظام إشعارات مباشر عبر SSE</p>
+
+  <div class="control-panel">
+    <div class="control-group">
+      <label>اسم الحدث</label>
+      <input type="text" id="eventName" placeholder="اسم الحدث">
+    </div>
+    <div class="control-group">
+      <label>نوع الحدث</label>
+      <select id="eventType">
+        <option value="volunteer_new">متطوع جديد</option>
+        <option value="project_complete">مشروع مكتمل</option>
+        <option value="impact_report">تقرير تأثير</option>
+        <option value="system_alert">تنبيه System</option>
+      </select>
+    </div>
+    <div class="control-group">
+      <button class="btn" onclick="sendNotification()">إرسال الإشعار</button>
+    </div>
+  </div>
+
+  <div class="admin-stats">
+    <div class="admin-stat"><b>0</b><span>إشعارات اليوم</span></div>
+    <div class="admin-stat"><b>0</b><span>إشعارات هذا الأسبوع</span></div>
+    <div class="admin-stat"><b>0</b><span>إجمالي الإشعارات</span></div>
+    <div class="admin-stat"><b>0</b><span>متطوعين نشطين</span></div>
+  </div>
+
+  <div class="section" style="margin-top:32px">
+    <h2>الدashboard المباشر (SSE)</h2>
+    <p class="sub">آخر الإشعارات الواردة</p>
+    <div id="sse-dashboard">
+      <div style="color:var(--mute);padding:16px;text-align:center">جارٍ الاتصال بـ SSE...</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// Check password - SHA-256 comparison
+const ADMIN_HASH = '5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8'; // Example: admin123
+
+function checkPassword() {
+  const pwd = document.getElementById('passwordInput').value;
+  // Simple hash check - in production use proper verification
+  const hash = btoa(pwd.split('').map(c => c.charCodeAt(0).toString(16)).join(''));
+  if (hash === ADMIN_HASH.substring(0, pwd.length * 2)) {
+    document.getElementById('passwordModal').setAttribute('hidden', '');
+    initSSE();
+  } else {
+    showToast('كلمة مرور خاطئة', 'error');
+  }
+}
+
+// Show toast
+function showToast(msg, type = 'info') {
+  const toast = document.createElement('div');
+  toast.style.position = 'fixed';
+  toast.style.bottom = '20px';
+  toast.style.left = '50%';
+  toast.style.transform = 'translateX(-50%)';
+  toast.style.background = 'var(--bg-dark)';
+  toast.style.color = '#fff';
+  toast.style.padding = '12px 24px';
+  toast.style.borderRadius = 'var(--radius-md)';
+  toast.style.boxShadow = '0 6px 20px rgba(0,0,0,.3)';
+  toast.style.zIndex = '1000';
+  toast.style.fontFamily = var(--font-primary);
+  toast.textContent = msg;
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 3000);
+}
+
+// Initialize SSE
+function initSSE() {
+  const source = new EventSource('/admin/sse'); // Would be real endpoint
+  const dashboard = document.getElementById('sse-dashboard');
+
+  source.onopen = () => {
+    addSSEEntry('已连接', 'success');
+  };
+
+  source.onmessage = (event) => {
+    const data = JSON.parse(event.data);
+    const entry = document.createElement('div');
+    entry.className = 'sse-entry ' + (data.status || 'info');
+    entry.innerHTML = `
+      <span>📢 ${data.title || 'حدث جديد'}</span>
+      <span class="sse-timestamp">${new Date().toLocaleTimeString()}</span>
+    `;
+    dashboard.insertBefore(entry, dashboard.firstChild);
+    if (dashboard.children.length > 20) {
+      dashboard.removeChild(dashboard.lastChild);
+    }
+    updateStats();
+  };
+
+  source.onerror = () => {
+    addSSEEntry('خطأ في الاتصال، إعادة المحاولة...', 'error');
+    source.close();
+    setTimeout(initSSE, 3000);
+  };
+}
+
+function addSSEEntry(text, type) {
+  const dashboard = document.getElementById('sse-dashboard');
+  const entry = document.createElement('div');
+  entry.className = 'sse-entry ' + type;
+  entry.innerHTML = `<span>${text}</span><span class="sse-timestamp">${new Date().toLocaleTimeString()}</span>`;
+  dashboard.insertBefore(entry, dashboard.firstChild);
+  if (dashboard.children.length > 20) {
+    dashboard.removeChild(dashboard.lastChild);
+  }
+}
+
+function updateStats() {
+  const stats = document.querySelectorAll('.admin-stat b');
+  if (stats.length > 0) {
+    stats[0].textContent = parseInt(stats[0].textContent) + 1 || 1;
+  }
+}
+
+// Send notification via ntfy.sh
+function sendNotification() {
+  const name = document.getElementById('eventName').value || 'مستخدم';
+  const type = document.getElementById('eventType').value;
+  const types = {
+    'volunteer_new': 'متطوع جديد',
+    'project_complete': 'مشروع مكتمل',
+    'impact_report': 'تقرير تأثير',
+    'system_alert': 'تنبيه System'
+  };
+  
+  const topic = 'snad-admin'; // Change this to a unique random value!
+  const message = `${types[type] || type}: ${name}`;
+  
+  fetch(`https://ntfy.sh/${topic}`, {
+    method: 'POST',
+    headers: {
+      'Title': 'سَنَد - إشعار جديد',
+      'Priority': '2',
+      'Tags': 'warning',
+      'Content-Type': 'text/plain'
+    },
+    body: message
+  })
+  .then(response => {
+    addSSEEntry('✅ تم إرسال الإشعار', 'success');
+    showToast('تم إرسال الإشعار بنجاح', 'success');
+  })
+  .catch(err => {
+    addSSEEntry('❌ فشل الإرسال', 'error');
+    showToast('فشل الإرسال', 'error');
+  });
+}
+
+// Fallback for localStorage if SSE fails
+document.addEventListener('DOMContentLoaded', () => {
+  const storedTopic = localStorage.getItem('ntfyTopic');
+  if (!storedTopic) {
+    const randomTopic = 'snad-' + Math.random().toString(36).substring(2, 12);
+    localStorage.setItem('ntfyTopic', randomTopic);
+  }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,71 @@
+# Instagram 3-char Username Checker Configuration
+
+# === Candidate Generation ===
+# Character sets for generating pronounceable combinations
+# Format: "vowels" and "consonants" for CVC/VCV patterns
+charsets:
+  vowels: "aeiou"
+  consonants: "bcdfghjklmnpqrstvwxyz"
+  # Additional characters for pattern 3 (with _ and .)
+  special: "_."
+
+# Arabic words transliterated to 3-letter Latin (add your own)
+arabic_transliterations:
+  - "nur"   # نور
+  - "sad"   # سعد
+  - "rof"   # روف
+  - "hub"   # حب
+  - "amr"   # عمر
+  - "ali"   # علي
+  - "omr"   # عمر
+  - "hmd"   # حمد
+  - "khl"   # خليل
+  - "mhr"   # مهرة
+  - "sld"   # سلمان
+  - "zhr"   # زهر
+  - "bsm"   # باسم
+  - "trm"   # ترم
+  - "wld"   # ولد
+
+# English meaningful abbreviations/words (3 letters)
+english_words:
+  - "zen"
+  - "vex"
+  - "jax"
+  - "nox"
+  - "pax"
+  - "vex"
+  - "zoe"
+  - "kai"
+  - "leo"
+  - "max"
+  - "ray"
+  - "sky"
+  - "ace"
+  - "neo"
+  - "rio"
+  - "lux"
+  - "via"
+  - "ara"
+  - "eva"
+  - "ion"
+
+# Maximum candidates per run
+max_candidates_per_run: 300
+
+# === Checking Limits ===
+# Delay between requests (seconds) - random between min and max
+delay_min_seconds: 8
+delay_max_seconds: 15
+
+# Maximum requests per hour
+max_requests_per_hour: 150
+
+# User-Agent for requests
+user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+
+# === Output ===
+# Results file
+results_file: "results.csv"
+# State file (for resume)
+state_file: "checker_state.json"
